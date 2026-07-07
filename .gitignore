@@ -1,6 +1,9 @@
 # Local .terraform directories
 .terraform/
 
+# db dumps created by scripts/backup.sh
+backups/
+
 # .tfstate files
 *.tfstate
 *.tfstate.*
@@ -15,6 +18,9 @@ crash.*.log
 # to change depending on the environment.
 *.tfvars
 *.tfvars.json
+
+# env tfvars only hold sizing and config, no secrets, so keep them
+!infra/envs/*/terraform.tfvars
 
 # Ignore override files as they are usually used to override resources locally and so
 # are not checked in
