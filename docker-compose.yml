@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hotel-db
+    environment:
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel123
+      POSTGRES_DB: hotels
+    ports:
+      # 5433 on the host so it doesn't clash with a locally installed postgres
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # runs once on first start, in filename order
+      - ./db/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+      - ./db/migrations/002_indexes.sql:/docker-entrypoint-initdb.d/002_indexes.sql
+      - ./db/seed/seed.sql:/docker-entrypoint-initdb.d/003_seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotels"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db_data:
